@@ -278,7 +278,7 @@ server.tool(
       // result.text is already bounded by the relay. Bound only the appended screenshot snapshots.
       const screenshotText = result.screenshots
         .map((s) => {
-          return `\nScreenshot saved to: ${s.path} (image included below, ${s.labelCount} labels)\nAccessibility snapshot:\n${s.snapshot}\n`
+          return `\nScreenshot saved to: ${s.path}${s.inlineWarning ? `\n${s.inlineWarning}` : ` (image included below, ${s.labelCount} labels)`}\nAccessibility snapshot:\n${s.snapshot}\n`
         })
         .join('')
       const content: ToolContent = [{ type: 'text', text: result.text + boundExecuteOutput({ before: '', after: screenshotText }) }]
